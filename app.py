@@ -93,7 +93,6 @@ st.markdown("""
 # ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_DIR = BASE_DIR / "Bank_Models"
 
 TARGET_COLUMN = "Went_Defunct"
 
@@ -126,7 +125,7 @@ def get_available_models():
     available = {}
 
     for model_name, filename in MODEL_FILES.items():
-        model_path = MODEL_DIR / filename
+        model_path = BASE_DIR / filename
 
         if model_path.exists():
             available[model_name] = model_path
